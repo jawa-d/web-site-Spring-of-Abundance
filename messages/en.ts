@@ -6,10 +6,20 @@ export const en = {
   hero: {
     eyebrow: 'General Trading · Brokerage · Agencies',
     title: 'Trade Beyond Borders',
-    description: 'Connecting markets, building partnerships, and creating opportunities across local and international markets.',
+    description: 'Connecting local and international markets through general trading, including apparel, commercial brokerage, and commercial agencies.',
     cta: 'Explore Our Business',
     contact: 'Contact Us',
     alt: 'A container ship sailing near an illuminated port',
+  },
+  apparel: {
+    label: 'General Trading',
+    title: 'Apparel Trading',
+    description: 'Rabee Al-Kawthar trades in ready-made clothing. We work with suppliers and retailers to source apparel and coordinate shipments based on the needs of each order.',
+    cta: 'Discuss an Apparel Order',
+    cards: [
+      { title: 'Apparel Sourcing', alt: 'Shirts and jackets on a rail beside folded knitwear', description: 'Agree on styles, sizes, and quantities for your order.' },
+      { title: 'Shipment Coordination', alt: 'Folded apparel being packed in shipping cartons', description: 'Coordinate packing, shipment details, and delivery arrangements.' },
+    ],
   },
   facts: [['Registered capital', 'IQD'], ['Core business areas', '3'], ['Headquarters', 'Baghdad, Iraq'], ['Legal structure', 'Limited Liability Company']],
   about: {

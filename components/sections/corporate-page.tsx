@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import {
   BadgeCheck, Building2, CircleDollarSign, Container, FileSignature, Globe2, Handshake,
-  Headphones, Landmark, Mail, MapPin, MessageCircle, Network, Phone, Scale, ShieldCheck, Truck,
+  Headphones, Landmark, Mail, MapPin, MessageCircle, Network, PackageCheck, Phone, Scale, ShieldCheck, Shirt, Truck,
 } from 'lucide-react';
 import { company } from '@/config/company';
 import { siteUrl } from '@/config/site';
@@ -21,7 +21,7 @@ const principleIcons = [Handshake, ShieldCheck, Network, Globe2];
 const contactIcons = { email: Mail, phone: Phone, whatsapp: MessageCircle };
 
 function Hero({ locale }: Props) {
-  const m = messages[locale].hero;
+  const { hero: m, apparel } = messages[locale];
   const words = m.title.split(' ');
   const titleStart = words.slice(0, -2).join(' ');
   const titleEnd = words.slice(-2).join(' ');
@@ -34,9 +34,45 @@ function Hero({ locale }: Props) {
         <a className="button button-gold" href="#business">{m.cta}</a>
         <a className="button button-outline" href="#contact">{m.contact}</a>
       </div>
+      <a className="hero-apparel-link" href="#apparel">{apparel.title}</a>
     </div>
     <div className="hero-media">
       <Image src="/images/port-hero.webp" alt={m.alt} fill preload sizes="(min-width: 900px) calc(56vw + 4rem), 100vw" className="hero-photo" />
+    </div>
+  </section>;
+}
+
+const apparelVisuals = [
+  { icon: Shirt, image: '/images/apparel-collection.webp' },
+  { icon: PackageCheck, image: '/images/apparel-shipping.webp' },
+];
+
+function ApparelTrade({ locale }: Props) {
+  const m = messages[locale].apparel;
+  return <section id="apparel" tabIndex={-1} className="section apparel" aria-labelledby="apparel-title">
+    <div className="wrap">
+      <Reveal className="apparel-intro">
+        <div>
+          <p className="eyebrow">{m.label}</p>
+          <h2 id="apparel-title">{m.title}</h2>
+          <p className="apparel-description">{m.description}</p>
+        </div>
+        <a className="button button-gold" href="#contact">{m.cta}</a>
+      </Reveal>
+      <Reveal className="apparel-grid">
+        {m.cards.map((card, index) => {
+          const { icon: Icon, image } = apparelVisuals[index];
+          return <article className="apparel-card" key={card.title}>
+            <div className="photo apparel-photo">
+              <Image src={image} alt={card.alt} fill sizes="(min-width: 1500px) 660px, (min-width: 720px) 45vw, 90vw" />
+            </div>
+            <div className="apparel-card-copy">
+              <Icon size={24} aria-hidden="true" />
+              <div><h3>{card.title}</h3><p>{card.description}</p></div>
+            </div>
+          </article>;
+        })}
+      </Reveal>
     </div>
   </section>;
 }
@@ -159,6 +195,7 @@ export function CorporatePage({ locale }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
       <Hero locale={locale} />
       <CorporateFacts locale={locale} />
+      <ApparelTrade locale={locale} />
       <About locale={locale} />
       <Business locale={locale} />
       <Capabilities locale={locale} />

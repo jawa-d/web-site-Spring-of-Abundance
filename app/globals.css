@@ -145,6 +145,7 @@ a:focus-visible { border-radius: 1px; }
 .button-gold:hover { background: #f2d7a4; }
 .button-outline { color: white; border-color: #d5dfe477; }
 .button-outline:hover { border-color: var(--light-gold); color: var(--light-gold); }
+.hero-apparel-link { display: inline-block; margin-block-start: 1.25rem; color: var(--light-gold); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
 @keyframes enter { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: none; } }
 
 .facts { border-bottom: 1px solid var(--rule); background: #f0efe9; }
@@ -157,6 +158,20 @@ a:focus-visible { border-radius: 1px; }
 .fact dd { margin-inline-start: calc(var(--fact-icon) + var(--fact-gap)); font-weight: 800; margin-top: .3rem; font-size: clamp(.78rem, 1.45vw, 1.1rem); line-height: 1.35; }
 
 .about-grid { display: grid; gap: 1.8rem; align-items: center; }
+.apparel { background: var(--deep); color: var(--paper); }
+.apparel .eyebrow { color: var(--light-gold); margin-block-end: .65rem; }
+.apparel a:focus-visible { outline-color: var(--light-gold); }
+.apparel-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; margin-block-end: clamp(1.5rem, 4vw, 3rem); }
+.apparel-description { max-inline-size: 56ch; margin-block-start: .85rem; color: #d8e3ec; }
+.apparel-grid { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
+.apparel-card { background: var(--ink); border: 1px solid #354a5c; }
+.apparel-photo { aspect-ratio: 16 / 10; }
+.apparel-card-copy { display: flex; align-items: start; gap: .85rem; padding: clamp(1rem, 2.5vw, 1.8rem); }
+.apparel-card-copy svg { flex: none; color: var(--light-gold); margin-block-start: .2rem; }
+.apparel-card-copy p { margin-block-start: .4rem; color: #d8e3ec; }
+@media (min-width: 720px) {
+  .apparel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .about-copy::before { content: ''; display: block; width: 2.6rem; height: 1px; margin-bottom: 1.1rem; background: var(--color-gold); }
 .about-copy .section-lead { margin-top: 1rem; }
 .about-copy > p:last-child { margin-top: .8rem; color: var(--muted); max-width: 56ch; }
