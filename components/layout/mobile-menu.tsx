@@ -7,11 +7,9 @@ export function MobileMenu({ label, icon, children }: { label: string; icon: Rea
   const toggle = useRef<HTMLElement>(null);
 
   function followLink(event: MouseEvent<HTMLElement>) {
-    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !disclosure.current) return;
-    const target = document.getElementById(link.hash.slice(1));
     disclosure.current.open = false;
-    requestAnimationFrame(() => target?.focus({ preventScroll: true }));
   }
 
   return <details className="mobile-menu" ref={disclosure} onKeyDown={event => {

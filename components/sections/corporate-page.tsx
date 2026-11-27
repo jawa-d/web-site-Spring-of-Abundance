@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   BadgeCheck, Building2, CircleDollarSign, Container, FileSignature, Globe2, Handshake,
   Headphones, Landmark, Mail, MapPin, MessageCircle, Network, PackageCheck, Phone, Scale, ShieldCheck, Shirt, Truck,
@@ -9,6 +10,11 @@ import { contactMethods, messages, paths, type Locale } from '@/lib/site';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { Reveal } from '@/components/ui/reveal';
+import { toPage } from '@/lib/pages';
+import { GallerySection } from './gallery-section';
+import { VideoShowcase } from './video-showcase';
+import { HomeIntro } from './home-intro';
+import { CountUp } from '@/components/ui/count-up';
 
 type Props = { locale: Locale };
 const businessVisuals = [
@@ -31,10 +37,10 @@ function Hero({ locale }: Props) {
       <h1 id="hero-title">{titleStart}{' '}<span>{titleEnd}</span></h1>
       <p className="hero-copy">{m.description}</p>
       <div className="hero-actions">
-        <a className="button button-gold" href="#business">{m.cta}</a>
-        <a className="button button-outline" href="#contact">{m.contact}</a>
+        <Link className="button button-gold" href={toPage(locale, 'business')}>{m.cta}</Link>
+        <Link className="button button-outline" href={toPage(locale, 'contact')}>{m.contact}</Link>
       </div>
-      <a className="hero-apparel-link" href="#apparel">{apparel.title}</a>
+      <Link className="hero-apparel-link" href={toPage(locale, 'apparel')}>{apparel.title}</Link>
     </div>
     <div className="hero-media">
       <Image src="/images/port-hero.webp" alt={m.alt} fill preload sizes="(min-width: 900px) calc(56vw + 4rem), 100vw" className="hero-photo" />
@@ -47,7 +53,7 @@ const apparelVisuals = [
   { icon: PackageCheck, image: '/images/apparel-shipping.webp' },
 ];
 
-function ApparelTrade({ locale }: Props) {
+export function ApparelTrade({ locale }: Props) {
   const m = messages[locale].apparel;
   return <section id="apparel" tabIndex={-1} className="section apparel" aria-labelledby="apparel-title">
     <div className="wrap">
@@ -77,19 +83,20 @@ function ApparelTrade({ locale }: Props) {
   </section>;
 }
 
-function CorporateFacts({ locale }: Props) {
+export function CorporateFacts({ locale }: Props) {
   const facts = messages[locale].facts;
   const icons = [CircleDollarSign, Network, MapPin, Scale];
-  const capital = new Intl.NumberFormat(locale === 'ar' ? 'ar-IQ-u-nu-arab' : 'en', { notation: 'compact', compactDisplay: 'long' }).format(company.capital);
   return <div className="facts"><Reveal as="dl" className="wrap facts-grid">
     {facts.map(([label, value], index) => {
       const Icon = icons[index];
-      return <div className="fact" key={label}><dt><Icon aria-hidden="true" size={23} />{label}</dt><dd>{index === 0 ? capital + ' ' + value : value}</dd></div>;
+      return <div className="fact" key={label}><dt><Icon aria-hidden="true" size={23} />{label}</dt><dd>
+        {index === 0 ? <><CountUp locale={locale} value={company.capital} compact /> {value}</> : index === 1 ? <CountUp locale={locale} value={businessVisuals.length} /> : value}
+      </dd></div>;
     })}
   </Reveal></div>;
 }
 
-function About({ locale }: Props) {
+export function About({ locale }: Props) {
   const m = messages[locale].about;
   return <section id="about" tabIndex={-1} className="section wrap" aria-labelledby="about-title">
     <Reveal className="about-grid">
@@ -106,7 +113,7 @@ function About({ locale }: Props) {
   </section>;
 }
 
-function Business({ locale }: Props) {
+export function Business({ locale }: Props) {
   const m = messages[locale];
   return <section id="business" tabIndex={-1} className="section section-ivory" aria-labelledby="business-title">
     <div className="wrap">
@@ -124,7 +131,7 @@ function Business({ locale }: Props) {
   </section>;
 }
 
-function Capabilities({ locale }: Props) {
+export function Capabilities({ locale }: Props) {
   const m = messages[locale];
   return <section className="section wrap" id="capabilities" tabIndex={-1} aria-labelledby="capabilities-title">
     <Reveal className="section-heading"><h2 id="capabilities-title">{m.capabilitiesTitle}</h2><p className="section-lead">{m.capabilitiesLead}</p></Reveal>
@@ -137,7 +144,7 @@ function Capabilities({ locale }: Props) {
   </section>;
 }
 
-function GlobalBusiness({ locale }: Props) {
+export function GlobalBusiness({ locale }: Props) {
   const m = messages[locale].global;
   return <section className="global section" aria-labelledby="global-title">
     <Image className="global-photo" src="/images/port-background.webp" alt="" fill sizes="(min-width: 960px) 960px, 100vw" />
@@ -148,7 +155,7 @@ function GlobalBusiness({ locale }: Props) {
   </section>;
 }
 
-function Principles({ locale }: Props) {
+export function Principles({ locale }: Props) {
   const m = messages[locale].why;
   return <section className="section wrap" aria-labelledby="principles-title">
     <Reveal className="section-heading"><h2 id="principles-title">{m.title}</h2></Reveal>
@@ -159,11 +166,16 @@ function Principles({ locale }: Props) {
   </section>;
 }
 
-function Contact({ locale }: Props) {
+export function Contact({ locale }: Props) {
   const m = messages[locale].contact;
-  return <section className="section section-ivory" id="contact" tabIndex={-1} aria-labelledby="contact-title">
+  const primary = contactMethods.find(method => method.key === 'phone');
+  return <section className="section contact-band" id="contact" tabIndex={-1} aria-labelledby="contact-title">
     <Reveal className="wrap contact-grid">
-      <div><p className="eyebrow">{m.label}</p><h2 id="contact-title">{m.title}</h2></div>
+      <div><p className="eyebrow">{m.label}</p><h2 id="contact-title">{m.title}</h2>
+        {primary && <a className="button button-gold contact-action" href={primary.href}>
+          <Phone size={18} aria-hidden="true" />{locale === 'ar' ? 'اتصل بنا' : 'Call us'}
+        </a>}
+      </div>
       <address className="contact-details">
         <strong>{company.name[locale]}</strong>
         <p><MapPin size={20} aria-hidden="true" /><bdi>{company.address[locale]}</bdi></p>
@@ -191,16 +203,20 @@ export function CorporatePage({ locale }: Props) {
 
   return <>
     <Header locale={locale} />
-    <main id="main" tabIndex={-1}>
+    <main id="main" className="corporate-home" tabIndex={-1}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
+      <HomeIntro label={locale === 'ar' ? 'الفيديو الافتتاحي' : 'Opening video'}
+        continueLabel={locale === 'ar' ? 'استكشف الموقع' : 'Explore the site'} />
       <Hero locale={locale} />
       <CorporateFacts locale={locale} />
-      <ApparelTrade locale={locale} />
       <About locale={locale} />
       <Business locale={locale} />
       <Capabilities locale={locale} />
       <GlobalBusiness locale={locale} />
       <Principles locale={locale} />
+      <ApparelTrade locale={locale} />
+      <GallerySection locale={locale} preview />
+      <VideoShowcase locale={locale} />
       <Contact locale={locale} />
     </main>
     <Footer locale={locale} />

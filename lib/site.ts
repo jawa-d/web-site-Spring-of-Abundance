@@ -6,7 +6,6 @@ import { indexable, siteUrl } from '@/config/site';
 export const messages = { ar, en };
 export type Locale = keyof typeof messages;
 export const paths = { ar: '/', en: '/en' };
-export const sections = ['home', 'about', 'business', 'capabilities', 'contact'];
 export const languageUrls = siteUrl ? {
   ar: new URL(paths.ar, siteUrl).href,
   en: new URL(paths.en, siteUrl).href,

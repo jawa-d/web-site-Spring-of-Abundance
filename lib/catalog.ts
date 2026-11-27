@@ -1,0 +1,35 @@
+export const catalog = {
+  tailoring: [
+    { id: '0160', width: 1700, height: 1276, ar: "مجموعة إطلالات رجالية ببدلات وسترات وحقائب", en: "Group in menswear with suits, jackets and bags" },
+    { id: '0419', width: 1360, height: 1700, ar: "بدلة بلون رملي مع حقيبة جلدية بنية", en: "Sand-colored suit with a brown leather bag" },
+    { id: '0603', width: 1360, height: 1700, ar: "طقم بلون آجري مع حقيبة بنية", en: "Rust-colored set with a brown bag" },
+    { id: '0720', width: 1360, height: 1700, ar: "طقم كحلي بقصّة مريحة", en: "Relaxed navy ensemble" },
+    { id: '1333', width: 1361, height: 1700, ar: "بدلة فحمية وربطة عنق حمراء في غرفة خشبية", en: "Charcoal suit and red tie in a wood-paneled room" },
+    { id: '1484', width: 1360, height: 1700, ar: "بدلة خضراء مع قميص برتقالي", en: "Green suit with an orange shirt" },
+    { id: '1650', width: 1360, height: 1700, ar: "بدلة فاتحة على كرسي جلدي", en: "Light-colored suit on a leather armchair" },
+    { id: '1692', width: 1360, height: 1700, ar: "سترة سهرة بيضاء مع ربطة عنق سوداء", en: "White dinner jacket with a black bow tie" },
+  ],
+  outerwear: [
+    { id: '0059', width: 1360, height: 1700, ar: "إطلالة سوداء بسترة قصيرة", en: "All-black outfit with a short jacket" },
+    { id: '0221', width: 1360, height: 1700, ar: "سترة كحلية مع قميص أبيض وجينز", en: "Navy blazer with a white shirt and jeans" },
+    { id: '0250', width: 1360, height: 1700, ar: "قميص فاتح ووشاح مع بنطال جينز", en: "Light shirt and scarf with blue jeans" },
+    { id: '0855', width: 1360, height: 1700, ar: "معطف جملي فوق بنطال جينز", en: "Camel coat worn over jeans" },
+    { id: '1026', width: 1360, height: 1700, ar: "لقطة خلفية لسترة داكنة", en: "Back view of a dark jacket" },
+    { id: '1104', width: 1360, height: 1700, ar: "سترة بيضاء مزدوجة الأزرار مع جينز", en: "White double-breasted jacket with jeans" },
+    { id: '1153', width: 1384, height: 1700, ar: "معطف أسود طويل مع نظارة شمسية", en: "Long black coat with sunglasses" },
+    { id: '1223', width: 1360, height: 1700, ar: "قميص أزرق مع بنطال فاتح", en: "Blue shirt with light trousers" },
+  ],
+  details: [
+    { id: '0295', width: 1360, height: 1700, ar: "تفاصيل بنطال جينز وحقيبة بلونين", en: "Detail of jeans and a two-tone bag" },
+    { id: '0320', width: 1360, height: 1700, ar: "حذاء أسود مع بنطال داكن", en: "Black shoes with dark trousers" },
+    { id: '0520', width: 1360, height: 1700, ar: "حقيبة سفر جلدية بجانب بدلة فاتحة", en: "Leather travel bag beside a light suit" },
+    { id: '0818', width: 1360, height: 1700, ar: "حقيبة بنية وحذاء جلدي في لقطة مقرّبة", en: "Close-up of a tan bag and leather shoes" },
+    { id: '0917', width: 1360, height: 1700, ar: "تفاصيل أزرار المعطف الجملي مع الجينز", en: "Camel coat buttons and denim detail" },
+    { id: '1437', width: 1360, height: 1700, ar: "تفاصيل ياقة بدلة فحمية وربطة حمراء", en: "Charcoal suit lapel and red tie detail" },
+  ],
+  studio: [
+    { id: '0925', width: 1360, height: 1700, ar: "معدات إضاءة الاستوديو حول إطلالة المعطف الجملي", en: "Studio lighting around the camel coat look" },
+    { id: '1037', width: 1360, height: 1700, ar: "إطلالة السترة البيضاء ضمن مساحة التصوير", en: "White jacket look on the studio set" },
+    { id: '1212', width: 1360, height: 1700, ar: "مشهد استوديو بإضاءة محيطة وإطلالة القميص الأزرق", en: "Wide studio view of the blue shirt look" },
+  ],
+} as const;
